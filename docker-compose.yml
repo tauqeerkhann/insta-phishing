@@ -1,0 +1,244 @@
+# ============================================
+# Instagram Phishing Simulation - Docker Compose
+# FOR EDUCATIONAL PURPOSES ONLY
+# ============================================
+
+version: '3.8'
+
+# ============================================
+# SERVICES DEFINITION
+# ============================================
+
+services:
+  # Main web application
+  web:
+    # Build from current directory
+    build: .
+    
+    # Container name for easy reference
+    container_name: instagram-phishing-sim
+    
+    # Port mapping: localhost:8080 -> container:80
+    ports:
+      - "8080:80"
+      - "8443:443"  # Optional HTTPS for testing
+    
+    # Volume mounts for live development
+    volumes:
+      # Application code (live reload)
+      - ./:/var/www/html
+      
+      # Data files (persistent storage)
+      - ./data/credentials.txt:/var/www/html/credentials.txt
+      - ./data/access_log.txt:/var/www/html/access_log.txt
+      - ./data/visits.log:/var/www/html/visits.log
+      - ./data/php_errors.log:/var/www/html/php_errors.log
+      
+      # Configuration overrides
+      - ./config/php.ini:/usr/local/etc/php/conf.d/custom.ini
+      - ./config/apache-site.conf:/etc/apache2/sites-available/000-default.conf
+    
+    # Environment variables for development
+    environment:
+      # Application settings
+      - APP_ENV=development
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:8080
+      - APP_NAME=Instagram Security Test
+      
+      # Admin credentials (for demo)
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=khan123
+      
+      # Database settings (optional)
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=phishing_sim
+      - DB_USER=root
+      - DB_PASSWORD=rootpassword
+      
+      # Session settings
+      - SESSION_LIFETIME=7200
+      - SESSION_COOKIE_NAME=instagram_sim
+      
+      # Security settings
+      - CSRF_ENABLED=true
+      - XSS_PROTECTION=true
+      
+      # Instagram simulation settings
+      - INSTAGRAM_FAKE_URL=https://instagram.com/accounts/login
+      - INSTAGRAM_FAKE_DOMAIN=instagram.com
+      - DEFAULT_TEST_EMAIL=test_user@example.com
+      
+      # PHP settings
+      - PHP_MEMORY_LIMIT=256M
+      - PHP_UPLOAD_MAX_FILESIZE=10M
+      - PHP_POST_MAX_SIZE=10M
+      - PHP_MAX_EXECUTION_TIME=300
+    
+    # Development-specific settings
+    command: >
+      sh -c "
+      echo 'Starting Instagram Phishing Simulation...' &&
+      echo 'Environment: development' &&
+      echo 'Admin password: khan123' &&
+      echo 'Access URL: http://localhost:8080' &&
+      echo 'Admin panel: http://localhost:8080/admin.php' &&
+      apache2-foreground
+      "
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+    
+    # Network configuration
+    networks:
+      - phishing-network
+    
+    # Dependencies (if using MySQL)
+    depends_on:
+      mysql:
+        condition: service_healthy
+    
+    # Development labels
+    labels:
+      - "com.example.description=Instagram Phishing Simulation"
+      - "com.example.environment=development"
+      - "com.example.purpose=educational"
+      - "traefik.enable=false"
+    
+    # Working directory
+    working_dir: /var/www/html
+    
+    # User/group
+    user: "www-data:www-data"
+    
+    # Standard streams
+    stdin_open: true
+    tty: true
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # MySQL database (optional - for advanced demonstrations)
+  mysql:
+    image: mysql:8.0
+    container_name: phishing-mysql
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=phishing_sim
+      - MYSQL_USER=phishing_user
+      - MYSQL_PASSWORD=userpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+      - ./config/mysql-init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - phishing-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    command: --default-authentication-plugin=mysql_native_password
+
+  # phpMyAdmin (optional - for database management)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phishing-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      - PMA_HOST=mysql
+      - PMA_PORT=3306
+      - PMA_ARBITRARY=1
+    ports:
+      - "8081:80"
+    networks:
+      - phishing-network
+
+  # MailHog (optional - for email testing)
+  mailhog:
+    image: mailhog/mailhog
+    container_name: phishing-mailhog
+    restart: unless-stopped
+    ports:
+      - "8025:8025"  # Web UI
+      - "1025:1025"  # SMTP server
+    networks:
+      - phishing-network
+
+# ============================================
+# NETWORKS CONFIGURATION
+# ============================================
+
+networks:
+  phishing-network:
+    driver: bridge
+    # Internal network for security
+    internal: false
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1
+
+# ============================================
+# VOLUMES DEFINITION
+# ============================================
+
+volumes:
+  # MySQL data volume
+  mysql-data:
+    driver: local
+    
+  # Application data volume
+  app-data:
+    driver: local
+    
+  # Logs volume
+  logs-volume:
+    driver: local
+
+# ============================================
+# X-EXTENSIONS (Docker Compose Extensions)
+# ============================================
+
+x-common-variables: &common-vars
+  APP_ENV: development
+  TZ: UTC
+
+x-developer-config: &dev-config
+  stdin_open: true
+  tty: true
+  restart: unless-stopped
+
+x-resource-limits: &resource-limits
+  deploy:
+    resources:
+      limits:
+        memory: 512M
+        cpus: '0.5'
+      reservations:
+        memory: 256M
+        cpus: '0.25'

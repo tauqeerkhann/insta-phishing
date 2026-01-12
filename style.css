@@ -1,0 +1,948 @@
+/* 
+ * Instagram Login Page - Exact Replica Styling
+ * FOR EDUCATIONAL PURPOSES ONLY
+ * 
+ * This CSS replicates Instagram's exact styling for phishing awareness demonstration
+ */
+
+/* ============================================
+   CSS RESET & BASE STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 18px;
+    color: #262626;
+    background-color: #fafafa;
+    padding: 0;
+    margin: 0;
+}
+
+/* ============================================
+   INSTAGRAM LOGO & TYPOGRAPHY
+   ============================================ */
+
+.instagram-logo {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 300;
+    text-align: center;
+    margin: 22px 0 28px 0;
+    background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+}
+
+.logo-container {
+    margin: 36px 0 12px;
+}
+
+/* ============================================
+   MAIN CONTAINER & LAYOUT
+   ============================================ */
+
+.container {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 30px 20px 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    padding: 32px 0;
+    gap: 64px;
+}
+
+/* Left Side - Phone Mockup */
+.left-side {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 32px;
+}
+
+.phone-mockup {
+    position: relative;
+    width: 380px;
+    height: 580px;
+    background-image: url('https://www.instagram.com/static/images/homepage/phones/home-phones.png/1dc085cdb87d.png');
+    background-size: 468px 634px;
+    background-position: -46px 0;
+    background-repeat: no-repeat;
+}
+
+.phone-screen {
+    position: absolute;
+    top: 26px;
+    right: 112px;
+    width: 250px;
+    height: 538px;
+    overflow: hidden;
+    border-radius: 32px;
+}
+
+.screen-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.screen-slide.active {
+    opacity: 1;
+}
+
+.screen-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Right Side - Login Form */
+.right-side {
+    flex: 1;
+    max-width: 350px;
+    width: 100%;
+}
+
+/* ============================================
+   LOGIN FORM CONTAINER
+   ============================================ */
+
+.login-container {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 1px;
+    padding: 40px 40px 20px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.login-form {
+    width: 100%;
+}
+
+/* ============================================
+   FORM INPUTS & CONTROLS
+   ============================================ */
+
+.input-group {
+    position: relative;
+    margin-bottom: 6px;
+    width: 100%;
+}
+
+.form-input {
+    width: 100%;
+    height: 36px;
+    padding: 9px 8px 7px;
+    background-color: #fafafa;
+    border: 1px solid #dbdbdb;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #262626;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: #a8a8a8;
+}
+
+.form-input::placeholder {
+    color: #8e8e8e;
+    opacity: 1;
+}
+
+.input-label {
+    position: absolute;
+    left: 8px;
+    top: 9px;
+    font-size: 12px;
+    color: #8e8e8e;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    transform-origin: left top;
+}
+
+.form-input:focus + .input-label,
+.form-input:not(:placeholder-shown) + .input-label {
+    transform: translateY(-18px) scale(0.833);
+    color: #8e8e8e;
+}
+
+.show-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #262626;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    outline: none;
+}
+
+.show-password:hover {
+    color: #8e8e8e;
+}
+
+/* ============================================
+   LOGIN BUTTON
+   ============================================ */
+
+.login-btn {
+    width: 100%;
+    height: 30px;
+    margin: 8px 0;
+    padding: 7px 16px;
+    background-color: #0095f6;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s ease;
+}
+
+.login-btn:hover {
+    background-color: #1877f2;
+}
+
+.login-btn:active {
+    background-color: #1877f2;
+    opacity: 0.7;
+}
+
+.login-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.login-btn span {
+    display: block;
+    text-align: center;
+}
+
+/* ============================================
+   DIVIDER (OR)
+   ============================================ */
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 18px 0;
+    width: 100%;
+}
+
+.divider-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: #dbdbdb;
+}
+
+.divider-text {
+    margin: 0 18px;
+    color: #8e8e8e;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   FACEBOOK LOGIN BUTTON
+   ============================================ */
+
+.facebook-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 8px 0;
+    padding: 5px 9px;
+    background: none;
+    border: none;
+    color: #385185;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.facebook-login:hover {
+    text-decoration: underline;
+}
+
+.facebook-icon {
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   FORGOT PASSWORD LINK
+   ============================================ */
+
+.forgot-password {
+    display: block;
+    margin: 12px 0;
+    color: #00376b;
+    font-size: 12px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   SIGN UP CONTAINER
+   ============================================ */
+
+.signup-container {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 1px;
+    padding: 25px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.signup-text {
+    font-size: 14px;
+    color: #262626;
+    margin: 0;
+}
+
+.signup-link {
+    color: #0095f6;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   GET THE APP SECTION
+   ============================================ */
+
+.app-container {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.app-text {
+    font-size: 14px;
+    color: #262626;
+    margin-bottom: 20px;
+}
+
+.app-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.app-badge {
+    display: inline-block;
+    height: 40px;
+}
+
+.app-badge img {
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ============================================
+   FOOTER STYLES
+   ============================================ */
+
+.footer {
+    padding: 40px 0 30px;
+    width: 100%;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.footer-links a {
+    color: #8e8e8e;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.language-selector {
+    background: none;
+    border: none;
+    color: #8e8e8e;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+}
+
+.copyright {
+    color: #8e8e8e;
+    font-size: 12px;
+}
+
+/* ============================================
+   SECURITY BADGE (FAKE SSL)
+   ============================================ */
+
+#fakeSSL {
+    position: fixed;
+    top: 0;
+    right: 100px;
+    background: #1c7c16;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 0 0 6px 6px;
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#fakeSSL svg {
+    flex-shrink: 0;
+}
+
+/* ============================================
+   LOADING & VERIFICATION STATES
+   ============================================ */
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #0095f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+.loading-text {
+    font-size: 14px;
+    color: #8e8e8e;
+    text-align: center;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================
+   ERROR STATES (FOR REALISM)
+   ============================================ */
+
+.input-error {
+    border-color: #ed4956 !important;
+}
+
+.error-message {
+    color: #ed4956;
+    font-size: 12px;
+    margin-top: 4px;
+    text-align: left;
+    display: none;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE
+   ============================================ */
+
+@media (max-width: 875px) {
+    .left-side {
+        display: none;
+    }
+    
+    .right-side {
+        max-width: 100%;
+    }
+    
+    .main-content {
+        padding: 0;
+        justify-content: center;
+    }
+    
+    .container {
+        padding: 0;
+        justify-content: center;
+    }
+    
+    .login-container,
+    .signup-container {
+        border: none;
+        background-color: transparent;
+        padding: 20px;
+    }
+    
+    .footer-links {
+        gap: 12px;
+    }
+    
+    #fakeSSL {
+        right: 20px;
+    }
+}
+
+@media (max-width: 450px) {
+    .login-container {
+        padding: 20px 15px;
+    }
+    
+    .signup-container {
+        padding: 15px;
+    }
+    
+    .instagram-logo {
+        font-size: 42px;
+        margin: 15px 0 20px;
+    }
+    
+    .footer-links {
+        gap: 8px;
+    }
+    
+    .footer-links a {
+        font-size: 11px;
+    }
+}
+
+/* ============================================
+   FORM VALIDATION STATES
+   ============================================ */
+
+.form-input:invalid {
+    border-color: #dbdbdb;
+}
+
+.form-input:valid {
+    border-color: #dbdbdb;
+}
+
+.form-input:focus:invalid {
+    border-color: #ed4956;
+}
+
+/* ============================================
+   PLACEHOLDER ANIMATIONS
+   ============================================ */
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-18px) scale(0.833);
+        opacity: 0.7;
+    }
+}
+
+/* ============================================
+   BUTTON STATES & INTERACTIONS
+   ============================================ */
+
+.login-btn:focus {
+    outline: 2px solid #0095f6;
+    outline-offset: 2px;
+}
+
+.facebook-login:focus {
+    outline: 2px solid #385185;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   SCROLLBAR STYLING (FOR DATA SECTIONS)
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c7c7c7;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* ============================================
+   PRINT STYLES (FOR EXPORT)
+   ============================================ */
+
+@media print {
+    .login-container,
+    .signup-container,
+    .app-container {
+        border: 1px solid #000 !important;
+        background-color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .instagram-logo {
+        -webkit-text-fill-color: #000 !important;
+        background: none !important;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY FOCUS STATES
+   ============================================ */
+
+.form-input:focus-visible {
+    outline: 2px solid #0095f6;
+    outline-offset: 2px;
+}
+
+button:focus-visible {
+    outline: 2px solid #0095f6;
+    outline-offset: 2px;
+}
+
+a:focus-visible {
+    outline: 2px solid #0095f6;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   DARK MODE SUPPORT (FOR MODERN BROWSERS)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+    
+    .login-container,
+    .signup-container {
+        background-color: #1e1e1e;
+        border-color: #333;
+    }
+    
+    .form-input {
+        background-color: #2d2d2d;
+        border-color: #333;
+        color: #e0e0e0;
+    }
+    
+    .input-label {
+        color: #999;
+    }
+    
+    .divider-line {
+        background-color: #333;
+    }
+    
+    .divider-text {
+        color: #999;
+    }
+    
+    .signup-text {
+        color: #e0e0e0;
+    }
+    
+    .app-text {
+        color: #e0e0e0;
+    }
+    
+    .footer-links a {
+        color: #999;
+    }
+    
+    .copyright {
+        color: #999;
+    }
+}
+
+/* ============================================
+   HIGH CONTRAST MODE SUPPORT
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .form-input {
+        border: 2px solid #000;
+    }
+    
+    .login-btn {
+        border: 2px solid #000;
+    }
+    
+    .login-container,
+    .signup-container {
+        border: 2px solid #000;
+    }
+}
+
+/* ============================================
+   ANIMATION FOR SCREEN SLIDES
+   ============================================ */
+
+@keyframes slideChange {
+    0% {
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   FORM GROUP SPACING
+   ============================================ */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================
+   INSTAGRAM SPECIFIC DETAILS
+   ============================================ */
+
+/* Exact Instagram blue gradient for buttons */
+.login-btn {
+    background: linear-gradient(45deg, #0095f6, #1877f2);
+}
+
+/* Instagram's exact focus ring */
+:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid #0095f6;
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* Instagram's exact disabled state */
+.login-btn:disabled {
+    background: linear-gradient(45deg, #b2dffc, #b2dffc);
+    cursor: not-allowed;
+}
+
+/* ============================================
+   FALLBACKS FOR OLDER BROWSERS
+   ============================================ */
+
+@supports not (display: flex) {
+    .main-content {
+        display: block;
+    }
+    
+    .right-side {
+        float: none;
+        margin: 0 auto;
+    }
+    
+    .footer-links {
+        text-align: center;
+    }
+    
+    .footer-links a {
+        display: inline-block;
+        margin: 0 8px 8px 0;
+    }
+}
+
+/* ============================================
+   FONT FACE DECLARATIONS (FALLBACKS)
+   ============================================ */
+
+@font-face {
+    font-family: 'Instagram Sans';
+    font-style: normal;
+    font-weight: 400;
+    src: local('-apple-system'), local('BlinkMacSystemFont'), local('Segoe UI'), local('Roboto');
+}
+
+/* ============================================
+   FINAL OVERRIDES FOR PERFECT MATCH
+   ============================================ */
+
+/* These values match Instagram's exact pixel values */
+.login-container {
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.045), 0 2px 8px rgba(0,0,0,0.045);
+}
+
+.form-input {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: 0.2px;
+}
+
+.instagram-logo {
+    line-height: 52px;
+}
+
+/* Instagram's exact button text */
+.login-btn span {
+    letter-spacing: 0.4px;
+    font-weight: 600;
+}
+
+/* Instagram's exact link colors */
+a {
+    color: #00376b;
+}
+
+/* Instagram's exact placeholder color */
+::-webkit-input-placeholder {
+    color: #8e8e8e;
+}
+
+::-moz-placeholder {
+    color: #8e8e8e;
+    opacity: 1;
+}
+
+:-ms-input-placeholder {
+    color: #8e8e8e;
+}
+
+:-moz-placeholder {
+    color: #8e8e8e;
+    opacity: 1;
+}
